@@ -35,3 +35,50 @@ result = is_possible_divide(nums, k)
 print(result)
 end = time.time()
 print(f"{end - start}s")
+#*1295. Find Numbers with Even Number of Digits
+#*Given an array nums of integers, return how many of them contain an even number of digits.
+def find_numbers(nums):
+    count = 0
+    for num in nums:
+        if len(str(num)) % 2 == 0:
+            count += 1
+    return count
+nums1 = [12,345,2,6,7896]
+nums1 = [555,901,482,1771]
+print(find_numbers(nums1))
+#1. Two Sum
+# *Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
+def two_sum(nums, target):
+    output = [0,0]
+    for i in range(len(nums)):
+        for j in range(len(nums)):
+            if (i != j) and (nums[i] + nums[j] == target):
+                output[0] = i
+                output[1] = j
+                break
+    return output
+nums = [2,7,11,15]
+target = 22
+print(two_sum(nums, target))
+#5. Longest Palindromic Substring
+#*Given a string s, return the longest palindromic substring in s.
+def palindrome_test(s):
+    s = str(s)
+    if len(s) == 1:
+        return True
+    s = s.lower()
+    left = 0
+    right = len(s) - 1
+    is_palindrome = False
+    while left < right:
+        if s[left] == s[right]:
+            is_palindrome = True
+            left += 1
+            right -= 1
+        else:
+            is_palindrome = False
+            break
+    return is_palindrome
+
+print(palindrome_test(121))
+                 
